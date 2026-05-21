@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Inbox Sorter",
+  "description": "Sort visible Gmail inbox messages into labels using local rules.",
+  "version": "0.1.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "action": {
+    "default_title": "Inbox Sorter",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

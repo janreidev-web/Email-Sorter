@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inbox Sorter</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Gmail helper</p>
+          <h1>Inbox Sorter</h1>
+        </div>
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+      </header>
+
+      <section class="panel">
+        <label class="switch-row">
+          <span>
+            <strong>Dry run</strong>
+            <small>Highlight matches without filing messages.</small>
+          </span>
+          <input id="dryRun" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Auto-sort visible inbox</strong>
+            <small>Starts only after you add your own folder rules.</small>
+          </span>
+          <input id="autoClean" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Create missing labels</strong>
+            <small>Adds Gmail labels when a folder does not exist.</small>
+          </span>
+          <input id="createMissingLabels" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Remove from inbox</strong>
+            <small>Archives after labeling so mail appears in its folder.</small>
+          </span>
+          <input id="removeFromInbox" type="checkbox">
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Folders and rules</h2>
+          <button id="addRule" type="button">Add</button>
+        </div>
+        <form id="quickAdd" class="quick-add">
+          <label class="field">
+            <span>New folder name</span>
+            <input id="folderName" type="text" placeholder="Lazada">
+          </label>
+          <label class="field">
+            <span>Sort emails containing</span>
+            <input id="folderKeywords" type="text" placeholder="lazada, order, shipped">
+          </label>
+          <button type="submit" class="primary">Add folder rule</button>
+        </form>
+        <div id="rules" class="rules"></div>
+      </section>
+
+      <section class="actions">
+        <button id="scan" type="button" class="secondary">Scan</button>
+        <button id="clean" type="button" class="primary">Sort</button>
+      </section>
+
+      <p id="message" class="message" role="status"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
