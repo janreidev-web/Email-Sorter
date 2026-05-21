@@ -1,5 +1,6 @@
 const state = {
-  settings: null
+  settings: null,
+  keywordEdited: false
 };
 
 const controls = {
@@ -42,6 +43,10 @@ async function getSettings() {
 
 function bindEvents() {
   controls.quickAdd.addEventListener("submit", addFolderRule);
+  controls.folderName.addEventListener("input", syncKeywordsFromFolderName);
+  controls.folderKeywords.addEventListener("input", () => {
+    state.keywordEdited = true;
+  });
   controls.dryRun.addEventListener("change", () => updateSetting("dryRun", controls.dryRun.checked));
   controls.autoClean.addEventListener("change", () => updateSetting("autoClean", controls.autoClean.checked));
   controls.createMissingLabels.addEventListener("change", () =>
@@ -62,6 +67,14 @@ function bindEvents() {
       }
     })
   );
+}
+
+function syncKeywordsFromFolderName() {
+  if (state.keywordEdited) {
+    return;
+  }
+
+  controls.folderKeywords.value = buildDefaultKeywords(controls.folderName.value);
 }
 
 function render() {
@@ -221,8 +234,9 @@ async function addFolderRule(event) {
   };
   await saveSettings();
   controls.quickAdd.reset();
+  state.keywordEdited = false;
   render();
-  showMessage(`Folder rule added: matching emails will go to ${folderName}. Turn on auto-sort when ready.`);
+  showMessage(`Rule added. When sorting finds a match, Gmail label "${folderName}" will be created if needed.`);
 }
 
 async function removeRule(index) {
@@ -264,7 +278,7 @@ function showResult(response) {
   }
 
   const sorted = response.sorted ?? 0;
-  showMessage(`${sorted} message${sorted === 1 ? "" : "s"} sorted into Gmail labels.`);
+  showMessage(`${sorted} message${sorted === 1 ? "" : "s"} sorted into real Gmail labels.`);
 }
 
 function showMessage(text) {
@@ -276,4 +290,12 @@ function splitList(value) {
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
+}
+
+function buildDefaultKeywords(folderName) {
+  return folderName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(", ");
 }

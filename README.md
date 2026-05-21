@@ -9,7 +9,7 @@ In Gmail, folders are labels. This extension files email by applying a label suc
 - Scans the visible Gmail inbox rows.
 - Matches messages by sender/domain and subject/preview keywords.
 - Applies the destination Gmail label for each matching rule.
-- Can create a missing Gmail label from the label menu.
+- Creates a missing Gmail label from Gmail's label menu while sorting.
 - Can archive after labeling so the inbox stays clean.
 - Can run automatically when Gmail opens or when visible inbox rows change.
 - Runs locally in your Gmail tab and stores rules in browser sync storage.
@@ -34,9 +34,11 @@ In Gmail, folders are labels. This extension files email by applying a label suc
 To add your own folder, type something like:
 
 - New folder name: `Lazada`
-- Sort emails containing: `lazada`
+- Sort emails containing: `Lazada`
 
-The extension creates a rule named `Lazada emails` and files matching messages into the `Lazada` Gmail label.
+The **Sort emails containing** field fills itself from the folder name as you type. You can keep the generated text or replace it with custom words like `lazada, order, shipped`.
+
+The extension creates a rule named `Lazada emails`. When sorting finds a matching Gmail message, it creates the real `Lazada` Gmail label if needed, applies that label, then optionally removes the email from the Inbox.
 
 The extension starts with no default folders or rules. It will not auto-sort until the user adds rules and turns on auto-sort.
 
